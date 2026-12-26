@@ -104,4 +104,27 @@ To change an existing feature, edit its spec in the same phases; do not add a fi
 
 ## Commands
 
-[The first PR with code adds `.github/workflows/ci.yml` with lint, type check, tests and build, and lists the commands here: install, run, lint, type check, test, build. From then on, run every check before you push.]
+Node 24, as in [.nvmrc](.nvmrc). To see data, run [table-order-api](https://github.com/longdpisme/table-order-api) on this machine too.
+
+```sh
+npm ci                     # install
+cp .env.example .env       # address of the API
+npm run dev                # run on http://localhost:5173
+npm run lint               # npm run format fixes what it can
+npm run typecheck
+npm test
+npm run build
+npm start                  # serve the build on http://localhost:5173
+npm run contract           # copy src/contract.ts from main of the API, or from a given branch or commit
+```
+
+The browser tests use the build and a real API. Stop your own web and API first, because the tests start both:
+
+```sh
+git clone https://github.com/longdpisme/table-order-api .api
+npm --prefix .api ci && npm --prefix .api run build
+npx playwright install chromium
+npm run build && npm run test:e2e   # API_DIR=<folder> uses another copy of the API
+```
+
+Run lint, type check, test and build before you push.

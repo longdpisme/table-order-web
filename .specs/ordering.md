@@ -20,26 +20,26 @@ Luật nghiệp vụ nằm ở [ordering.md#requirements](https://github.com/lon
 
 #### Guest
 
-- [ ] Khi quét mã QR, thì thấy tên bàn và menu, không có bước đăng nhập nào.
-- [ ] Khi mã QR không hợp lệ, thì thấy lời nhắc gọi nhân viên.
-- [ ] Khi món đã hết, thì món vẫn hiện, có nhãn "Hết", và không thêm vào giỏ được.
-- [ ] Khi người cùng bàn thêm món, thì giỏ trên máy mình tự cập nhật, không phải tải lại trang.
-- [ ] Khi gửi lượt đầu, thì thấy "Đang chờ nhân viên nhận". Khi bị từ chối, thì thấy lượt đó đã bị từ chối.
-- [ ] Khi đã gọi món, thì thấy trạng thái từng món và tổng tiền tạm tính.
-- [ ] Khi mất mạng lúc gửi, thì thấy báo lỗi, giỏ còn nguyên và gửi lại được.
+- [x] Khi quét mã QR, thì thấy tên bàn và menu, không có bước đăng nhập nào.
+- [x] Khi mã QR không hợp lệ, thì thấy lời nhắc gọi nhân viên.
+- [x] Khi món đã hết, thì món vẫn hiện, có nhãn "Hết", và không thêm vào giỏ được.
+- [x] Khi người cùng bàn thêm món, thì giỏ trên máy mình tự cập nhật, không phải tải lại trang.
+- [x] Khi gửi lượt đầu, thì thấy "Đang chờ nhân viên nhận". Khi bị từ chối, thì thấy lượt đó đã bị từ chối.
+- [x] Khi đã gọi món, thì thấy trạng thái từng món và tổng tiền tạm tính.
+- [x] Khi mất mạng lúc gửi, thì thấy báo lỗi, giỏ còn nguyên và gửi lại được.
 
 #### Staff
 
-- [ ] Khi nhập đúng PIN, thì vào được danh sách bàn, và lần sau trên máy đó không phải nhập lại trong 12 giờ.
-- [ ] Khi có lượt gọi mới, thì bàn đó nổi bật trong danh sách và có tiếng báo.
-- [ ] Khi mở một bàn, thì thấy mọi lượt gọi, ghi chú, trạng thái món và tổng tiền tạm tính.
-- [ ] Khi đóng bàn còn món chưa ra, thì phải xác nhận thêm một lần.
+- [x] Khi nhập đúng PIN, thì vào được danh sách bàn, và lần sau trên máy đó không phải nhập lại trong 12 giờ.
+- [x] Khi có lượt gọi mới, thì bàn đó nổi bật trong danh sách và có tiếng báo.
+- [x] Khi mở một bàn, thì thấy mọi lượt gọi, ghi chú, trạng thái món và tổng tiền tạm tính.
+- [x] Khi đóng bàn còn món chưa ra, thì phải xác nhận thêm một lần.
 
 #### Admin
 
-- [ ] Khi thêm món có tên, giá, danh mục và ảnh, thì khách thấy món đó trong menu.
-- [ ] Khi in mã QR, thì mỗi mã có tên bàn và quét mở đúng bàn đó.
-- [ ] Khi dùng PIN nhân viên, thì không thấy phần quản lý menu và bàn.
+- [x] Khi thêm món có tên, giá, danh mục và ảnh, thì khách thấy món đó trong menu.
+- [x] Khi in mã QR, thì mỗi mã có tên bàn và quét mở đúng bàn đó.
+- [x] Khi dùng PIN nhân viên, thì không thấy phần quản lý menu và bàn.
 
 ## Design
 
@@ -94,6 +94,7 @@ stateDiagram-v2
 
 - Nối lại sau 1, 2, 4 rồi mỗi 8 giây. Trong lúc đó màn hình giữ dữ liệu cũ và hiện "Đang kết nối lại".
 - Lần đầu nối quá 5 giây thì hiện "Hệ thống đang khởi động, chờ khoảng 1 phút", vì server miễn phí có thể đang ngủ.
+- Mỗi 30 giây gửi một `ping`. Quá 10 giây không có trả lời thì coi là mất kết nối, vì mạng chết có thể giữ kết nối mở nhiều phút. Có mạng lại hoặc mở lại trang thì nối ngay, không chờ hết giờ.
 
 #### Errors when sending
 
@@ -105,16 +106,17 @@ stateDiagram-v2
 
 - Có thêm lượt `waiting`, hoặc có lượt mới vào thẳng, thì phát tiếng báo và ô của bàn đổi màu cho tới khi nhân viên mở bàn đó.
 - Trình duyệt chỉ cho phát tiếng sau khi người dùng chạm vào trang. Chưa chạm thì hiện nút "Bật âm thanh".
+- Máy nhớ lượt mới nhất đã xem của từng bàn trong `localStorage`. Mỗi máy nhớ riêng, nên nhân viên này mở bàn không tắt báo trên máy của người khác.
 
 #### Printing and photos
 
 - Mã QR vẽ trên trình duyệt dạng SVG. Trang in xếp 6 mã mỗi tờ A4, mỗi mã có tên bàn ở dưới.
-- Ảnh món được thu nhỏ trên trình duyệt còn tối đa 800px mỗi chiều, lưu JPEG dưới 500 KB, rồi mới tải lên.
+- Ảnh món được thu nhỏ trên trình duyệt còn tối đa 800px mỗi chiều, lưu JPEG tối đa 500 KB, rồi mới tải lên.
 
 #### Tests
 
 - Từng màn hình chạy với API giả theo `src/contract.ts`, phủ mọi tiêu chí trong [ordering.md#requirements](ordering.md#requirements).
-- Một test Playwright chạy với API thật: admin tạo món và bàn, hai khách gọi, nhân viên nhận rồi đóng bàn. CI lấy code API từ repo public.
+- Một test Playwright chạy với API thật: admin tạo món và bàn, hai khách gọi, nhân viên nhận rồi đóng bàn. CI lấy code API từ repo public, ở branch cùng tên nếu có, không thì ở `main`.
 
 ### Decisions
 
