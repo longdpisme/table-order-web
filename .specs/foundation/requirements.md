@@ -22,8 +22,8 @@ Giao diện web của hệ thống gọi món tại bàn cho một quán ăn. Ph
 
 ## Acceptance criteria
 
-- [ ] A fresh clone runs with the commands listed in `AGENTS.md`.
-- [ ] GitHub runs lint, type check, tests and build on every PR.
+- [ ] Clone mới chạy được bằng các lệnh ghi trong [AGENTS.md](../../AGENTS.md).
+- [ ] GitHub chạy lint, type check, test và build trên mọi PR.
 
 ## Open questions
 
