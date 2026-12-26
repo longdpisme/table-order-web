@@ -2,10 +2,14 @@
 
 ## Approach
 
-[The parts of the system, where they run, and where the data lives.]
+Web là một trang tĩnh, gọi thẳng [table-order-api](https://github.com/longdpisme/table-order-api). Nó không có server riêng và không giữ dữ liệu của quán. Sơ đồ chung nằm ở [foundation/design.md](https://github.com/longdpisme/table-order-api/blob/feat/ordering/.specs/foundation/design.md) của table-order-api.
+
+- Địa chỉ của API đặt lúc build, trong biến `VITE_API_URL`.
+- File `src/contract.ts` chép từ API bằng `npm run contract`, ghi rõ commit nguồn ở đầu file. Không sửa tay.
+- Mọi chuỗi hiển thị nằm trong `src/vi.ts`.
 
 ## Decisions
 
-<!-- Choices for the whole project. A choice for one feature goes in its own design.md. -->
-
-- **[Language, framework, hosting].** Why: [reason]. Rejected: [alternative, and why].
+- **React, Vite, TypeScript, Tailwind, shadcn/ui.** Why: cùng stack với strangr, có sẵn hộp thoại và menu dùng được bằng bàn phím. Rejected: Next.js, vì màn hình này không cần SEO mà thêm một server phải chạy.
+- **Một app cho cả khách, nhân viên và admin.** Why: dùng chung kiểu dữ liệu và component. Phần của nhân viên và admin tải riêng, để khách không phải tải. Rejected: ba app, vì ba lần cấu hình và deploy.
+- **Render Static Site, gói miễn phí.** Why: cùng chỗ với API, không ngủ. Rejected: để API phục vụ luôn file web, vì hai repo sẽ phải deploy cùng nhau.
