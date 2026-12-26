@@ -1,6 +1,6 @@
 # Requirements
 
-Luật nghiệp vụ nằm ở [spec ordering của API](https://github.com/longdpisme/table-order-api/tree/feat/ordering/.specs/ordering).
+Luật nghiệp vụ nằm ở [ordering/requirements.md](https://github.com/longdpisme/table-order-api/blob/feat/ordering/.specs/ordering/requirements.md) của table-order-api.
 
 ## In scope
 

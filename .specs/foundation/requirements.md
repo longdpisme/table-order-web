@@ -1,6 +1,6 @@
 # Requirements
 
-Giao diện web của hệ thống gọi món tại bàn cho một quán ăn. Phạm vi chung và luật nghiệp vụ nằm ở [table-order-api](https://github.com/longdpisme/table-order-api/blob/main/.specs/foundation/requirements.md).
+Giao diện web của hệ thống gọi món tại bàn cho một quán ăn. Phạm vi chung và luật nghiệp vụ nằm ở [foundation/requirements.md](https://github.com/longdpisme/table-order-api/blob/main/.specs/foundation/requirements.md) của table-order-api.
 
 ## In scope
 
