@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_API_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Build the API, from the branch of the same name if it has one
+        env:
+          BRANCH: ${{ github.head_ref || 'main' }}
+          API: https://github.com/longdpisme/table-order-api
+        run: |
+          git clone --depth 1 --branch "$BRANCH" "$API" .api || git clone --depth 1 "$API" .api
+          cd .api
+          npm ci
+          npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e

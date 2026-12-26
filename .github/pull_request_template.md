@@ -1,13 +1,9 @@
-<!-- What this changes and why, in 1 to 3 sentences. Delete unused lines. -->
+<!-- What this changes and why, in 1 to 3 sentences. Small work: delete the rest. -->
 
-Spec: [.specs/<feat>](link), or "none, [reason]"
-Closes #
+---
 
-## Changes
-
-- [ ]
-
-## How to test
-
-## Not done
-
+- [ ] [feature.md#requirements](...)
+- [ ] [feature.md#design](...)
+- [ ] tasks
+  - [ ]
+- [ ] code
