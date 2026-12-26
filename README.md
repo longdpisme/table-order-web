@@ -4,6 +4,6 @@ Giao diện web của hệ thống gọi món bằng mã QR tại bàn, cho khá
 
 Server và API nằm ở repo [table-order-api](https://github.com/longdpisme/table-order-api).
 
-- Phạm vi dự án: [foundation/requirements.md](.specs/foundation/requirements.md)
-- Tính năng đầu tiên: [ordering/requirements.md](.specs/ordering/requirements.md)
+- Phạm vi dự án: [foundation.md](.specs/foundation.md)
+- Tính năng đầu tiên: [ordering.md](.specs/ordering.md)
 - Cách làm việc trong repo: [AGENTS.md](AGENTS.md)

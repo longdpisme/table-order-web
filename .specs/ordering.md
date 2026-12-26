@@ -1,10 +1,53 @@
-# Design
+# Table ordering
 
-## Approach
+## Requirements
 
-API, trạng thái và mã lỗi nằm ở [ordering/design.md](https://github.com/longdpisme/table-order-api/blob/feat/ordering/.specs/ordering/design.md) của table-order-api.
+Luật nghiệp vụ nằm ở [ordering.md#requirements](https://github.com/longdpisme/table-order-api/blob/main/.specs/ordering.md#requirements) của table-order-api.
 
-### Screens
+### In scope
+
+- Khách: xem menu theo danh mục, thêm món vào giỏ chung, gửi lượt gọi, xem các món đã gọi và trạng thái.
+- Nhân viên: xem danh sách bàn, order từng bàn, nhận hoặc từ chối lượt đầu, đổi trạng thái món, hủy món, đóng bàn.
+- Admin: mọi việc của nhân viên, quản lý menu và bàn, in mã QR của bàn.
+
+### Out of scope
+
+- Thanh toán và VietQR, thuộc tính năng `payment`.
+- Tìm kiếm món.
+- Thông báo đẩy khi trang đã đóng.
+
+### Acceptance criteria
+
+#### Guest
+
+- [ ] Khi quét mã QR, thì thấy tên bàn và menu, không có bước đăng nhập nào.
+- [ ] Khi mã QR không hợp lệ, thì thấy lời nhắc gọi nhân viên.
+- [ ] Khi món đã hết, thì món vẫn hiện, có nhãn "Hết", và không thêm vào giỏ được.
+- [ ] Khi người cùng bàn thêm món, thì giỏ trên máy mình tự cập nhật, không phải tải lại trang.
+- [ ] Khi gửi lượt đầu, thì thấy "Đang chờ nhân viên nhận". Khi bị từ chối, thì thấy lượt đó đã bị từ chối.
+- [ ] Khi đã gọi món, thì thấy trạng thái từng món và tổng tiền tạm tính.
+- [ ] Khi mất mạng lúc gửi, thì thấy báo lỗi, giỏ còn nguyên và gửi lại được.
+
+#### Staff
+
+- [ ] Khi nhập đúng PIN, thì vào được danh sách bàn, và lần sau trên máy đó không phải nhập lại trong 12 giờ.
+- [ ] Khi có lượt gọi mới, thì bàn đó nổi bật trong danh sách và có tiếng báo.
+- [ ] Khi mở một bàn, thì thấy mọi lượt gọi, ghi chú, trạng thái món và tổng tiền tạm tính.
+- [ ] Khi đóng bàn còn món chưa ra, thì phải xác nhận thêm một lần.
+
+#### Admin
+
+- [ ] Khi thêm món có tên, giá, danh mục và ảnh, thì khách thấy món đó trong menu.
+- [ ] Khi in mã QR, thì mỗi mã có tên bàn và quét mở đúng bàn đó.
+- [ ] Khi dùng PIN nhân viên, thì không thấy phần quản lý menu và bàn.
+
+## Design
+
+### Approach
+
+API, trạng thái và mã lỗi nằm ở [ordering.md#design](https://github.com/longdpisme/table-order-api/blob/main/.specs/ordering.md#design) của table-order-api.
+
+#### Screens
 
 | Đường dẫn | Ai | Nội dung |
 | --- | --- | --- |
@@ -20,7 +63,7 @@ API, trạng thái và mã lỗi nằm ở [ordering/design.md](https://github.c
 - Vào trang nhân viên hoặc admin mà chưa có token thì thấy màn hình nhập PIN. Token lưu trong `localStorage`, hết hạn sau 12 giờ thì phải nhập lại.
 - PIN nhân viên mở `/admin/tables` thì bị đưa về `/staff`.
 
-### Data flow
+#### Data flow
 
 ```mermaid
 flowchart LR
@@ -52,28 +95,28 @@ stateDiagram-v2
 - Nối lại sau 1, 2, 4 rồi mỗi 8 giây. Trong lúc đó màn hình giữ dữ liệu cũ và hiện "Đang kết nối lại".
 - Lần đầu nối quá 5 giây thì hiện "Hệ thống đang khởi động, chờ khoảng 1 phút", vì server miễn phí có thể đang ngủ.
 
-### Errors when sending
+#### Errors when sending
 
 - Mất mạng: báo lỗi, giữ giỏ, có nút gửi lại. Nếu lần trước thật ra đã tới server, giỏ sẽ tự trống khi nối lại, nên không gửi trùng.
 - `cart_changed`: báo "Giỏ vừa thay đổi, kiểm tra lại rồi gửi".
 - `sold_out`: báo tên món đã hết, món đó có nút bỏ khỏi giỏ.
 
-### New round alert
+#### New round alert
 
 - Có thêm lượt `waiting`, hoặc có lượt mới vào thẳng, thì phát tiếng báo và ô của bàn đổi màu cho tới khi nhân viên mở bàn đó.
 - Trình duyệt chỉ cho phát tiếng sau khi người dùng chạm vào trang. Chưa chạm thì hiện nút "Bật âm thanh".
 
-### Printing and photos
+#### Printing and photos
 
 - Mã QR vẽ trên trình duyệt dạng SVG. Trang in xếp 6 mã mỗi tờ A4, mỗi mã có tên bàn ở dưới.
 - Ảnh món được thu nhỏ trên trình duyệt còn tối đa 800px mỗi chiều, lưu JPEG dưới 500 KB, rồi mới tải lên.
 
-### Tests
+#### Tests
 
-- Từng màn hình chạy với API giả theo `src/contract.ts`, phủ mọi tiêu chí trong [ordering/requirements.md](requirements.md).
+- Từng màn hình chạy với API giả theo `src/contract.ts`, phủ mọi tiêu chí trong [ordering.md#requirements](ordering.md#requirements).
 - Một test Playwright chạy với API thật: admin tạo món và bàn, hai khách gọi, nhân viên nhận rồi đóng bàn. CI lấy code API từ repo public.
 
-## Decisions
+### Decisions
 
 - **Không sửa trạng thái trên máy trước khi server trả lời.** Why: cả bàn dùng chung giỏ, nên thứ đang thấy phải đúng với server. Đổi lại, mỗi lần bấm phải chờ mạng. Rejected: hiện kết quả ngay rồi hoàn lại khi lỗi, vì dễ lệch khi hai người cùng sửa một món.
 - **Tiếng báo chỉ kêu khi trang đang mở.** Why: không cần cài app hay xin quyền. Rejected: thông báo đẩy, vì đã nằm ngoài phạm vi.
