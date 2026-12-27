@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": { "includes": ["**", "!**/*.md"] },
-  "formatter": { "useEditorconfig": true, "lineWidth": 100 },
+  "formatter": { "indentWidth": 8, "lineWidth": 100 },
   "css": { "parser": { "tailwindDirectives": true } },
   "linter": {
     "rules": {
@@ -13,6 +13,10 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["**/*.json", "**/*.yml", "**/*.yaml"],
+      "formatter": { "indentStyle": "space", "indentWidth": 2 }
+    },
     {
       "includes": ["src/components/ui/**"],
       "linter": { "enabled": false },
